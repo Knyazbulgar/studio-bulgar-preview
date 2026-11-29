@@ -1,4 +1,5 @@
 const games = [
+  {id:'survival-racing', title:'Гонки на выживание', platform:'PC+VR', genre:'Боевые гонки · до 6 участников', art:'racer', price:0, url:'./survival-racing.html', teaser:'Пять трасс: каньон, болота, дюны, промзона и зимний перевал. Версия 0.6.5 для Windows.'},
   {id:'neon-frontier', title:'Неоновый рубеж', platform:'PC+VR', genre:'Тир · 1–2 игрока', art:'neon-frontier-art', price:300, url:'./neon-frontier.html', teaser:'Боевые дроны из портала, два оружия и соревнование вдвоём. Полная версия 0.6.0 для Windows.'}
 ];
 const money = new Intl.NumberFormat('ru-RU', {style:'currency', currency:'RUB', maximumFractionDigits:0});
@@ -19,7 +20,7 @@ function updateCart() {
 function platform(game) { return game.platform === 'PC+VR' ? 'ПК + VR' : game.platform === 'PC' ? 'ПК' : 'VR'; }
 function displayGames(filter) {
   products.innerHTML = games.filter(game => filter === 'all' || game.platform === filter || game.platform === 'PC+VR').map(game =>
-    `<article class="card"><div class="art ${game.art}" aria-hidden="true"></div><div class="card-content"><p class="meta">${platform(game)} · ${game.genre}</p><h3>${game.title}</h3><p>${game.teaser}</p><div class="card-bottom"><strong class="price">${money.format(game.price)}</strong><button class="secondary" data-game="${game.id}" aria-label="Подробнее об игре ${game.title}">Подробнее</button></div></div></article>`
+    `<article class="card"><div class="art ${game.art}" aria-hidden="true"></div><div class="card-content"><p class="meta">${platform(game)} · ${game.genre}</p><h3>${game.title}</h3><p>${game.teaser}</p><div class="card-bottom"><strong class="price">${game.price === 0 ? "Базовая версия бесплатно" : money.format(game.price)}</strong><button class="secondary" data-game="${game.id}" aria-label="Подробнее об игре ${game.title}">Подробнее</button></div></div></article>`
   ).join('');
 }
 function openPanel(heading, content) {
