@@ -1,6 +1,6 @@
 const games = [
   {id:'survival-racing', title:'Гонки на выживание', platform:'PC+VR', genre:'Боевые гонки · до 6 участников', art:'racer', price:300, url:'./survival-racing.html', teaser:'Пять трасс: каньон, болота, дюны, промзона и зимний перевал. Версия 0.6.6 для Windows.'},
-  {id:'neon-frontier', title:'Неоновый рубеж', platform:'PC+VR', genre:'Тир · 1–2 игрока', art:'neon-frontier-art', price:300, url:'./neon-frontier.html', teaser:'Боевые дроны из портала, два оружия и соревнование вдвоём. Полная версия 0.9.0 для Windows.'}
+  {id:'neon-frontier', title:'Неоновый рубеж', platform:'PC+VR', genre:'Тир · 1–2 игрока', art:'neon-frontier-art', price:300, url:'./neon-frontier.html', teaser:'Боевые дроны из портала, два оружия и соревнование вдвоём. Полная версия 0.9.1 для Windows.'}
 ];
 const money = new Intl.NumberFormat('ru-RU', {style:'currency', currency:'RUB', maximumFractionDigits:0});
 const products = document.querySelector('#products');
