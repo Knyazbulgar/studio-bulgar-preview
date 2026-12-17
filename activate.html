@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1019">
+<title>Активация игры — Студия Булгар</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+body{background:radial-gradient(ellipse at 80% 20%,#12333b,transparent 54%),#0b1019;min-height:100vh}
+.activation{max-width:1040px;margin:clamp(34px,8vh,94px) auto;padding:0 22px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(24px,5vw,72px)}
+.activation h1{font:700 clamp(32px,4.4vw,56px)/1.1 system-ui;letter-spacing:-.045em;margin:16px 0}
+.activation p,.activation li{line-height:1.6;color:var(--muted);font-size:16px}
+.activation .kicker{font-size:12px;color:var(--accent);letter-spacing:.16em}
+#activate{padding:24px 0}#activate label{font-weight:650}
+#code{display:block;width:100%;margin:10px 0 16px;background:#080d15;letter-spacing:.02em;border:1px solid #546070;border-radius:10px;color:white;padding:16px 12px;font:16px/1.4 monospace;text-transform:uppercase}
+#code:focus{outline:2px solid var(--accent);outline-offset:2px}
+#activate button{width:100%;display:flex;justify-content:center;align-items:center;gap:12px}
+#activate button:disabled{opacity:.6}
+#status{font-size:15px;margin:10px 0 0;color:#ffd599}
+#status:empty{display:none}
+.steps{background:linear-gradient(135deg,#1a2c39,#101b29);border:1px solid #314652;border-radius:22px;padding:clamp(22px,3vw,38px)}
+.steps h2{font-size:23px;letter-spacing:-.025em;margin:16px 0}
+.steps ol{list-style:none;counter-reset:step;margin:0;padding:0}
+.steps li{position:relative;padding-left:38px;margin-top:20px}
+.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#77eadc;background:#1a4347;font-weight:700;font-size:14px}
+.activation .fine{font-size:14px;margin:0}.fine a{color:#77eadc;text-decoration:underline}
+@media(max-width:800px){.activation{grid-template-columns:1fr;max-width:600px}.activation>*{min-width:0}}
+</style>
+<script src="./activate.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a href="./index.html" class="brand"><span class="mark" aria-hidden="true">◈</span><span>БУЛГАР<small>НА ГЛАВНУЮ</small></span></a><a href="./games.html">Каталог игр</a></div></header>
+<main class="activation">
+<section><p class="kicker">СТУДИЯ БУЛГАР · ЦИФРОВАЯ ЛИЦЕНЗИЯ</p><h1>Активация игры</h1>
+<p>Вставьте одноразовый код из оплаченного заказа на маркетплейсе. Игра определится автоматически. Повторная оплата не нужна.</p>
+<form id="activate" autocomplete="off"><label for="code">Код из заказа</label>
+<input id="code" placeholder="SB-XXXX-XXXX-…" maxlength="80" required autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="status">
+<button class="primary" type="submit">Получить игру <span aria-hidden="true">→</span></button>
+<p id="status" role="status" aria-live="polite"></p></form>
+<p class="fine">Если у вас уже есть ключ IQ, SR или NF, введите его при запуске игры. Заказы с <a href="./games.html">сайта студии</a> открываются по личной ссылке.</p></section>
+<aside class="steps">
+<svg width="66" height="58" viewBox="0 0 66 58" fill="none" stroke="#77eadc" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M29 34a17 17 0 1 1 6 6l-12 12h-8v-6H8v-7l15-15" opacity=".12"/><path d="M30 29a17 17 0 1 1 8 8L24 51H12V40z"/><circle cx="50" cy="17" r="4"/><path d="m24 41 4 4m-9 1 4 4"/></svg>
+<h2>После активации</h2>
+<ol><li>Скопируйте личную ссылку на заказ и сохраните ключ запуска. Не передавайте их другим людям.</li><li>Скачайте архив на компьютер с Windows и распакуйте его в отдельную папку.</li><li>Запустите игру с подключённым интернетом и введите ключ. Лицензия действует на двух компьютерах, играть можно на одном одновременно.</li></ol></aside>
+</main></body></html>

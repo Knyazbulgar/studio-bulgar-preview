@@ -7,6 +7,7 @@
   const $=id=>document.getElementById(id);
   let config,order,widget,poll,busy=false;
   const valid=o=>o&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(o.id)&&/^[a-f0-9]{64}$/.test(o.access);
+  const marketplace=()=>order?.id?.slice(14,18)==='8b47';
   function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
   function remember(){try{sessionStorage.setItem(key,JSON.stringify(order));}catch{}showRecord();}
   function showRecord(){
@@ -39,7 +40,7 @@
     }
     if(result.state==='canceled'||result.state==='refunded'){
       clearTimeout(poll);if(widget){widget.destroy();widget=null;}
-      $('paid').hidden=true;$('checkout-form').hidden=true;$('new-order').hidden=false;
+      $('paid').hidden=true;$('checkout-form').hidden=true;$('new-order').hidden=marketplace();
       message(result.state==='refunded'?'Платёж возвращён. Скачивание недоступно.':'Платёж отменён. Можно создать новый заказ.',true);return true;
     }
     return false;
@@ -48,14 +49,14 @@
     if(!order)return;
     try{if(display(await request('orders/'+order.id)))return;message('Ожидаем подтверждение оплаты…');}
     catch(error){message(error.message,true);}
-    clearTimeout(poll);poll=setTimeout(check,5000);
+    clearTimeout(poll);if(!marketplace())poll=setTimeout(check,5000);
   }
   async function library(){
     if(window.YooMoneyCheckoutWidget)return;
     await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://yookassa.ru/checkout-widget/v1/checkout-widget.js';script.onload=resolve;script.onerror=()=>reject(Error('Не удалось загрузить платёжную форму ЮKassa.'));document.head.append(script);});
   }
   async function start(event){
-    event.preventDefault();if(busy)return;if(!$('terms-accept').checked){message('Прочитайте и примите условия оферты.',true);return;}busy=true;$('pay').disabled=true;
+    event.preventDefault();if(busy||marketplace())return;if(!$('terms-accept').checked){message('Прочитайте и примите условия оферты.',true);return;}busy=true;$('pay').disabled=true;
     try{
       if(!order){order={id:crypto.randomUUID(),access:Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('')};remember();}
       message('Готовим платёжную форму…');
@@ -93,6 +94,14 @@
     const fragment=new URLSearchParams(location.hash.slice(1));const fromUrl={id:fragment.get('order'),access:fragment.get('access')};
     if(valid(fromUrl))order=fromUrl;else{try{const stored=JSON.parse(sessionStorage.getItem(key));if(valid(stored))order=stored;}catch{}}
     if(order)remember();
+    if(marketplace()){
+      const title=document.querySelector('.kicker'),price=document.querySelector('.checkout-price');
+      if(title)title.textContent='ЗАКАЗ С МАРКЕТПЛЕЙСА';
+      if(price)price.hidden=true;
+      $('check').hidden=false;$('check').textContent='Проверить доступ';
+      message('Проверяем лицензию…');
+      await check();return;
+    }
     $('test-notice').hidden=!test;
     try{
       config=await request('config');
@@ -102,7 +111,7 @@
       if(!config.enabled){if(!order)message('Приём настоящих платежей ещё не активирован. Деньги не списываются. Покупка станет доступна после подключения магазина.',false);return;}
       $('receipt-field').hidden=!config.receiptEmailRequired;$('receipt-email').required=config.receiptEmailRequired;
       if(!order){$('checkout-form').hidden=false;message(test?'Тестовый магазин готов.':'После оплаты здесь появятся ключ и ссылка на скачивание.');}
-      else if($('paid').hidden&&$('new-order').hidden){$('checkout-form').hidden=false;}
+      else if(!marketplace()&&$('paid').hidden&&$('new-order').hidden){$('checkout-form').hidden=false;}
     }catch(error){message(error.message,true);}
   }
   boot();
