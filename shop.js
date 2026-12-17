@@ -1,4 +1,5 @@
 const games = [
+  {id:'intellectual', title:'Кто хочет стать интеллектуалом?', platform:'PC+VR', genre:'Викторина · 1 игрок', art:'quiz-art', price:500, url:'./intellectual.html', teaser:'15 вопросов, четыре подсказки и миллион очков в финале. За пройденные рубежи начисляются Quid.'},
   {id:'survival-racing', title:'Гонки на выживание', platform:'PC+VR', genre:'Боевые гонки · до 6 участников', art:'racer', price:300, url:'./survival-racing.html', teaser:'Пять трасс: каньон, болота, дюны, промзона и зимний перевал. Версия 0.6.6 для Windows.'},
   {id:'neon-frontier', title:'Неоновый рубеж', platform:'PC+VR', genre:'Тир · 1–2 игрока', art:'neon-frontier-art', price:300, url:'./neon-frontier.html', teaser:'Боевые дроны из портала, два оружия и соревнование вдвоём. Полная версия 0.9.1 для Windows.'}
 ];

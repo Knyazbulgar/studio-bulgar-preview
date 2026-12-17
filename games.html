@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1019">
-<meta name="description" content="Игры Студии Булгар. Неоновый рубеж — тир для обычного ПК и PC VR, один или вдвоём, 300 ₽.">
+<meta name="description" content="Игры Студии Булгар для ПК и VR. «Кто хочет стать интеллектуалом?», «Гонки на выживание» и «Неоновый рубеж».">
 <title>Студия Булгар — Игры для ПК и VR</title>
 <link rel="stylesheet" href="./style.css">
-<script src="./shop.js" defer></script>
+<script src="./shop.js?v=intellectual-038-500" defer></script>
+<style>
+#products .quiz-art{background-image:url("./intellectual/studio.jpg");background-size:cover;background-position:center}
+#products .price{font-size:1.1rem}
+@media(min-width:1021px){#products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+@media(max-width:680px){#products{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -21,7 +27,7 @@
 <div class="wrap hero-content">
 <p class="kicker">ИГРЫ ДЛЯ ПК И VR</p>
 <h1>Студия<br><em>Булгар</em></h1>
-<p class="intro">Боевые гонки и сражения с дронами — на обычном ПК или в VR.</p>
+<p class="intro">Викторина, боевые гонки и сражения с дронами на ПК и в VR.</p>
 <a class="primary" href="#games">Смотреть игры</a>
 
 </div>
@@ -32,7 +38,7 @@
 <div class="section-head"><h2>Каталог игр</h2><div class="filters" aria-label="Платформа"><button data-filter="all" aria-pressed="true">Все игры</button><button data-filter="PC" aria-pressed="false">ПК</button><button data-filter="VR" aria-pressed="false">VR</button></div></div>
 <div class="grid" id="products"></div>
 </section>
-<section id="studio" class="about"><div class="wrap about-inner"><p class="kicker">О СТУДИИ</p><h2>Студия Булгар</h2><p>«Неоновый рубеж» — наша игра для обычного ПК и PC VR. Условия покупки, запись боя, скриншоты и инструкции запуска — на странице игры.</p></div></section>
+<section id="studio" class="about"><div class="wrap about-inner"><p class="kicker">О СТУДИИ</p><h2>Студия Булгар</h2><p>Выберите игру, чтобы посмотреть кадры из неё и узнать, как запустить её на компьютере или в VR-шлеме.</p></div></section>
 </main>
 <footer class="wrap footer"><a href="#" class="brand"><span class="mark" aria-hidden="true">◈</span> СТУДИЯ БУЛГАР</a><span>Игры для ПК и PC VR</span><a href="https://studiobulgar.ru/contacts.html">Контакты и реквизиты</a><a href="https://studiobulgar.ru/offer.html">Публичная оферта</a> <a href="./privacy.html">Политика конфиденциальности</a></footer>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><form method="dialog"><button class="secondary close" aria-label="Закрыть">×</button></form></div><div id="dialog-body"></div></dialog>
